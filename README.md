@@ -2,7 +2,7 @@
 
 **내 책을 담고, 읽던 자리에서 이어가는 PDF·EPUB 전자책 리더.**
 
-[소개·사용법 페이지](https://haesikryu.github.io/margins-reader-downloads/) · [웹에서 바로 시작](https://margins-drive-sync.haesikryu.workers.dev/) · [Mac 앱 다운로드](https://github.com/haesikryu/margins-reader-downloads/releases/tag/v0.16.3)
+[소개·사용법 페이지](https://haesikryu.github.io/margins-reader-downloads/) · [웹에서 바로 시작](https://margins-drive-sync.haesikryu.workers.dev/) · [Mac 앱 다운로드](https://github.com/haesikryu/margins-reader-downloads/releases/tag/v0.16.4)
 
 이 저장소는 친구들과 공유하기 위한 **앱 다운로드·사용 안내** 공간입니다. 책 파일은 제공하지 않으며, 직접 보유한 PDF·EPUB을 가져와 읽습니다. GitHub 계정 없이 소개 페이지와 설치 파일을 이용할 수 있습니다.
 
@@ -13,6 +13,16 @@
 3. **표지 눌러 읽기** — 읽던 위치가 저장됩니다. 문장을 선택해 하이라이트·메모를 남기고 Markdown으로 내보낼 수 있습니다.
 
 **나의 책장 → 책장 만들기**에서 관심사별 책장을 만들고, 책의 **더보기 → 책장에 담기**로 여러 책장에 넣을 수 있습니다. 독서 목표와 오늘 읽은 시간도 서재에서 확인합니다.
+
+## v0.16.4 · 여백에 한마디
+
+불편한 점, 바라는 기능, 좋았던 순간을 **로그인 없이** 남겨주세요.
+
+1. 서재나 라운지 상단의 **여백에 한마디**, 또는 독서 화면의 **독서 더보기(···) → 여백에 한마디**를 엽니다.
+2. **불편해요 / 이런 기능 어때요 / 좋았어요**를 고르고 내용을 적습니다. 답변이 필요하면 이메일을 선택적으로 입력합니다.
+3. 비공개 전달 안내에 동의하고 보내면 접수 번호가 표시됩니다.
+
+의견은 운영자만 확인하며 공개 글로 올라가지 않습니다. 책 파일·메모·독서 기록·계정 정보는 자동 첨부하지 않습니다. 연결이 끊기면 창의 입력을 유지하므로 같은 내용으로 재시도할 수 있습니다. 접수 후 180일 보관하고 매일 만료 항목을 정리합니다. 자동 이메일 답변은 제공하지 않습니다.
 
 ## v0.16.3 · 여백 라운지 연결
 
@@ -43,11 +53,11 @@
 | Android | Chrome으로 웹 서재를 연 뒤 브라우저 메뉴의 **앱 설치 / 홈 화면에 추가**를 사용합니다. |
 | Apple Silicon Mac | 아래 독립 앱을 설치할 수 있습니다. |
 
-현재 독립 설치 파일은 **Apple Silicon(M1 이상), macOS 13 이상용 v0.16.3**입니다. Intel Mac·Windows·Android의 독립 설치 파일과 App Store용 iOS 앱은 제공하지 않습니다. iPhone·Android 실기기의 모든 흐름을 검증한 것은 아닙니다.
+현재 독립 설치 파일은 **Apple Silicon(M1 이상), macOS 13 이상용 v0.16.4**입니다. Intel Mac·Windows·Android의 독립 설치 파일과 App Store용 iOS 앱은 제공하지 않습니다. iPhone·Android 실기기의 모든 흐름을 검증한 것은 아닙니다.
 
 ### Mac 독립 앱 설치
 
-1. [MarginsReader-0.16.3-mac-arm64.dmg](https://github.com/haesikryu/margins-reader-downloads/releases/download/v0.16.3/MarginsReader-0.16.3-mac-arm64.dmg)를 받습니다.
+1. [MarginsReader-0.16.4-mac-arm64.dmg](https://github.com/haesikryu/margins-reader-downloads/releases/download/v0.16.4/MarginsReader-0.16.4-mac-arm64.dmg)를 받습니다.
 2. DMG를 열고 **여백.app**을 **Applications(응용 프로그램)** 폴더에 드래그합니다.
 3. 응용 프로그램에서 여백을 엽니다.
 
@@ -81,6 +91,6 @@ GitHub 릴리스의 **Assets**에서 `.dmg`를 선택하세요. 자동으로 표
 
 ## 도움이 필요하면
 
-[Issues에 사용 중인 기기와 증상을 알려주세요](https://github.com/haesikryu/margins-reader-downloads/issues). 공개 공간이므로 개인 책 원본·서재 백업·계정 정보는 올리지 마세요.
+서재·독서 화면·라운지의 **여백에 한마디**로 비공개 의견을 보낼 수 있습니다. GitHub를 사용한다면 [Issues에 사용 중인 기기와 증상을 알려주세요](https://github.com/haesikryu/margins-reader-downloads/issues). 공개 공간이므로 개인 책 원본·서재 백업·계정 정보는 올리지 마세요.
 
-현재 Mac 배포본은 v0.16.3이며 웹은 별도로 업데이트됩니다. 이 저장소의 공개 안내와 설치 파일은 앱 소스 전체를 공개한다는 뜻은 아닙니다. 제3자 구성요소에는 각 구성요소의 라이선스가 적용됩니다.
+현재 Mac 배포본은 v0.16.4이며 웹은 별도로 업데이트됩니다. 이 저장소의 공개 안내와 설치 파일은 앱 소스 전체를 공개한다는 뜻은 아닙니다. 제3자 구성요소에는 각 구성요소의 라이선스가 적용됩니다.
