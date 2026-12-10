@@ -2,7 +2,7 @@
 
 **내 책을 담고, 읽던 자리에서 이어가는 PDF·EPUB 전자책 리더.**
 
-[소개·사용법 페이지](https://haesikryu.github.io/margins-reader-downloads/) · [웹에서 바로 시작](https://margins-drive-sync.haesikryu.workers.dev/) · [Mac 앱 다운로드](https://github.com/haesikryu/margins-reader-downloads/releases/tag/v0.16.1)
+[소개·사용법 페이지](https://haesikryu.github.io/margins-reader-downloads/) · [웹에서 바로 시작](https://margins-drive-sync.haesikryu.workers.dev/) · [Mac 앱 다운로드](https://github.com/haesikryu/margins-reader-downloads/releases/tag/v0.16.2)
 
 이 저장소는 친구들과 공유하기 위한 **앱 다운로드·사용 안내** 공간입니다. 책 파일은 제공하지 않으며, 직접 보유한 PDF·EPUB을 가져와 읽습니다. GitHub 계정 없이 소개 페이지와 설치 파일을 이용할 수 있습니다.
 
@@ -14,6 +14,16 @@
 
 **나의 책장 → 책장 만들기**에서 관심사별 책장을 만들고, 책의 **더보기 → 책장에 담기**로 여러 책장에 넣을 수 있습니다. 독서 목표와 오늘 읽은 시간도 서재에서 확인합니다.
 
+## v0.16.2 · 무료 번역
+
+책에서 **텍스트 선택 → 번역**을 누르면 영어 ↔ 한국어 번역을 확인할 수 있습니다. 결과는 고친 뒤 **용어장에 저장**할 수 있어요. 넓은 화면은 옆 창, 작은 화면은 하단 창으로 표시됩니다.
+
+- API 키나 결제 설정 없이 MyMemory 무료 번역을 사용합니다. 유료 자동 전환은 없습니다.
+- 요청당 **UTF-8 500바이트**까지이며, 초과하면 앱에서 안내합니다. 500글자 제한과는 다릅니다.
+- 번역을 요청할 때 선택한 텍스트가 MyMemory로 전송됩니다. 새 조회는 인터넷 연결이 필요하며 제공자의 무료 한도·장애에 따라 제한될 수 있습니다.
+- 이 기기의 최근 번역은 최대 50건·30일 동안 저장되어 오프라인에서도 다시 볼 수 있습니다.
+- 텍스트 선택이 가능한 PDF·EPUB용입니다. 스캔 PDF의 OCR이나 책 전체 번역은 제공하지 않습니다.
+
 ## 기기에 맞게 사용하기
 
 | 기기 | 사용 방법 |
@@ -23,13 +33,15 @@
 | Android | Chrome으로 웹 서재를 연 뒤 브라우저 메뉴의 **앱 설치 / 홈 화면에 추가**를 사용합니다. |
 | Apple Silicon Mac | 아래 독립 앱을 설치할 수 있습니다. |
 
-현재 독립 설치 파일은 **Apple Silicon(M1 이상), macOS 13 이상용 v0.16.1**입니다. Intel Mac·Windows·Android의 독립 설치 파일과 App Store용 iOS 앱은 제공하지 않습니다. iPhone·Android 실기기의 모든 흐름을 검증한 것은 아닙니다.
+현재 독립 설치 파일은 **Apple Silicon(M1 이상), macOS 13 이상용 v0.16.2**입니다. Intel Mac·Windows·Android의 독립 설치 파일과 App Store용 iOS 앱은 제공하지 않습니다. iPhone·Android 실기기의 모든 흐름을 검증한 것은 아닙니다.
 
 ### Mac 독립 앱 설치
 
-1. [MarginsReader-0.16.1-mac-arm64.dmg](https://github.com/haesikryu/margins-reader-downloads/releases/download/v0.16.1/MarginsReader-0.16.1-mac-arm64.dmg)를 받습니다.
+1. [MarginsReader-0.16.2-mac-arm64.dmg](https://github.com/haesikryu/margins-reader-downloads/releases/download/v0.16.2/MarginsReader-0.16.2-mac-arm64.dmg)를 받습니다.
 2. DMG를 열고 **여백.app**을 **Applications(응용 프로그램)** 폴더에 드래그합니다.
-3. 응용 프로그램에서 여백을 엽니다. 기존 사용자는 먼저 서재를 ZIP으로 백업하고 앱을 정상 종료한 뒤 교체합니다.
+3. 응용 프로그램에서 여백을 엽니다.
+
+**기존 앱 업데이트:** 먼저 **서재 백업**으로 ZIP을 보관하고 여백을 정상 종료한 뒤, 새 앱을 같은 응용 프로그램 폴더에 넣어 **대치**합니다. 기존 앱의 데이터 폴더를 유지하면 책·책장·읽던 위치·메모·독서 기록이 그대로 남습니다. 웹 서재를 새 Mac 앱으로 옮기는 경우에는 같은 Google 계정으로 동기화하거나 ZIP을 복원하세요. 기존 Google Drive 연결을 읽기 위한 macOS 키체인 승인이 다시 표시될 수 있습니다.
 
 이 앱은 **Apple 공증을 받지 않은 개인 개발 배포본**으로 macOS가 실행을 차단할 수 있습니다. 설치 없이 사용하는 웹 버전도 같은 서재 기능을 제공합니다. 보안 설정을 끄거나 터미널 명령으로 검사를 우회할 필요는 없습니다. 공개 배포용 DMG에는 사용 안내와 제3자 라이선스를 함께 담았습니다.
 
@@ -61,4 +73,4 @@ GitHub 릴리스의 **Assets**에서 `.dmg`를 선택하세요. 자동으로 표
 
 [Issues에 사용 중인 기기와 증상을 알려주세요](https://github.com/haesikryu/margins-reader-downloads/issues). 공개 공간이므로 개인 책 원본·서재 백업·계정 정보는 올리지 마세요.
 
-현재 Mac 배포본은 v0.16.1이며 웹은 별도로 업데이트됩니다. 이 저장소의 공개 안내와 설치 파일은 앱 소스 전체를 공개한다는 뜻은 아닙니다. 제3자 구성요소에는 각 구성요소의 라이선스가 적용됩니다.
+현재 Mac 배포본은 v0.16.2이며 웹은 별도로 업데이트됩니다. 이 저장소의 공개 안내와 설치 파일은 앱 소스 전체를 공개한다는 뜻은 아닙니다. 제3자 구성요소에는 각 구성요소의 라이선스가 적용됩니다.
