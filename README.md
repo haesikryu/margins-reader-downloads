@@ -48,12 +48,13 @@
 
 | 기기 | 사용 방법 |
 | --- | --- |
-| Mac·Windows PC | 웹 서재를 엽니다. 지원 브라우저에서는 앱 설치 메뉴를 사용할 수 있습니다. |
+| 웹 브라우저 | 웹 서재를 엽니다. 지원 브라우저에서는 앱 설치 메뉴를 사용할 수 있습니다. |
 | iPad·iPhone | Safari로 웹 서재를 연 뒤 **공유 → 홈 화면에 추가**를 선택합니다. 이후 홈 화면의 여백을 엽니다. |
 | Android | Chrome으로 웹 서재를 연 뒤 브라우저 메뉴의 **앱 설치 / 홈 화면에 추가**를 사용합니다. |
+| Windows 10·11 x64 | Windows용 ZIP 전체를 풀고 MarginsReader.exe를 실행합니다. |
 | Apple Silicon Mac | 아래 독립 앱을 설치할 수 있습니다. |
 
-현재 독립 설치 파일은 **Apple Silicon(M1 이상), macOS 13 이상용 v0.16.4**입니다. Intel Mac·Windows·Android의 독립 설치 파일과 App Store용 iOS 앱은 제공하지 않습니다. iPhone·Android 실기기의 모든 흐름을 검증한 것은 아닙니다.
+v0.16.4는 **Apple Silicon Mac용 DMG**와 **Windows x64용 ZIP**으로 받을 수 있습니다. [Mac·Windows 다운로드](https://margins-lounge.haesikryu.workers.dev/download/) iPhone·Android 실기기의 모든 흐름을 검증한 것은 아닙니다.
 
 ### Mac 독립 앱 설치
 
