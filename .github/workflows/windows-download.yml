@@ -1,0 +1,34 @@
+name: Verify Windows download
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/windows-download.yml'
+      - '.github/windows-smoke/**'
+permissions:
+  contents: read
+jobs:
+  read-books:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Fetch and verify the public Windows archive
+        shell: pwsh
+        run: |
+          $base = 'https://github.com/haesikryu/margins-reader-downloads/releases/download/v0.16.4'
+          $file = 'MarginsReader-0.16.4-windows-x64.zip'
+          Invoke-WebRequest "$base/$file" -OutFile "$env:RUNNER_TEMP/$file"
+          $hash = (Get-FileHash "$env:RUNNER_TEMP/$file" -Algorithm SHA256).Hash
+          if ($hash -ne 'f6a0dad0296eff8b21f0936340285e3eacdd222559ab7ad6318910190e258d98') { throw 'Unexpected download checksum' }
+          Expand-Archive "$env:RUNNER_TEMP/$file" "$env:RUNNER_TEMP/reader"
+      - name: Open PDF and EPUB and reopen library
+        working-directory: .github/windows-smoke
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.62.1
+          node smoke.mjs
