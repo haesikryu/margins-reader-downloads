@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="여백 (MSI)" Manufacturer="Margins Reader"
+           Language="1042" Codepage="949" Version="$(var.ReaderVersion)"
+           UpgradeCode="D2431F1B-B224-4009-ABFF-8B03B06728C3">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" SummaryCodepage="949" />
+    <MajorUpgrade Schedule="afterInstallInitialize" AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="더 최신 버전의 여백이 설치되어 있습니다." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Icon Id="ReaderIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="ReaderIcon.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://margins-lounge.haesikryu.workers.dev/download/" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramMenuFolder" />
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="MarginsReader">
+          <Component Id="ReaderApp" Guid="*">
+            <File Id="ReaderExe" Source="$(var.Payload)\MarginsReader.exe" KeyPath="yes">
+              <Shortcut Id="ReaderShortcut" Name="여백 (MSI)" Advertise="yes"
+                        Directory="ProgramMenuFolder" WorkingDirectory="INSTALLFOLDER" Icon="ReaderIcon.ico" />
+            </File>
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Reader" Title="여백" Level="1">
+      <ComponentRef Id="ReaderApp" />
+      <ComponentGroupRef Id="ReaderFiles" />
+    </Feature>
+
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <UI>
+      <UIRef Id="WixUI_InstallDir" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="10">NOT Installed</Publish>
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="10">NOT Installed</Publish>
+    </UI>
+  </Product>
+</Wix>

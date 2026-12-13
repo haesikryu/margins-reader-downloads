@@ -4,8 +4,12 @@ on:
   pull_request:
     paths:
       - '.github/workflows/windows-download.yml'
-      - '.github/windows-smoke/**'
-      - 'windows/**'
+      - '.github/windows-smoke/smoke.mjs'
+      - '.github/windows-smoke/install.ps1'
+      - '.github/windows-smoke/fixtures/**'
+      - '.github/windows-smoke/package.json'
+      - 'windows/reader.iss'
+      - 'windows/reader.ico'
 permissions:
   contents: read
 env:
