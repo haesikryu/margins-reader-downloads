@@ -5,9 +5,14 @@ import { _electron } from 'playwright';
 
 const seed = process.argv[2] === 'seed';
 const root = process.env.RUNNER_TEMP;
-const snapshotFile = join(root, 'portable-library.json');
-const executablePath = seed ? join(root, 'reader', 'MarginsReader', 'MarginsReader.exe')
-  : join(process.env.LOCALAPPDATA, 'Programs', 'MarginsReader', 'MarginsReader.exe');
+const snapshotFile = join(root, 'original-library.json');
+const edition = process.argv[3] ?? (seed ? 'zip' : 'exe');
+const executableFolders = {
+  zip: join(root, 'reader', 'MarginsReader'),
+  exe: join(process.env.LOCALAPPDATA, 'Programs', 'MarginsReader'),
+  msi: join(process.env.ProgramFiles, 'MarginsReader'),
+};
+const executablePath = join(executableFolders[edition], 'MarginsReader.exe');
 
 // Look up the profile exactly as a normal reader would on this disposable Windows account.
 const app = await _electron.launch({ executablePath, args: [] });
@@ -36,6 +41,16 @@ try {
     }
   }
   await page.getByText('전체 2권', { exact: true }).waitFor();
+  if (seed) {
+    await page.locator('.library-book .book-more').first().click();
+    await page.getByRole('button', { name: / 책장에 담기$/ }).click();
+    const picker = page.getByRole('dialog', { name: '책장에 담기', exact: true });
+    await picker.getByLabel('새 책장 이름', { exact: true }).fill('설치 확인');
+    await picker.getByRole('button', { name: '책장 추가', exact: true }).click();
+    await picker.getByRole('button', { name: '저장', exact: true }).click();
+    await picker.waitFor({ state: 'detached' });
+  }
+  await page.getByRole('button', { name: '설치 확인 책장 · 1권', exact: true }).waitFor();
   await page.getByRole('button', { name: '여백에 한마디', exact: true }).click();
   await page.getByRole('dialog', { name: '여백에 한마디' }).waitFor();
   await page.getByRole('button', { name: '피드백 창 닫기' }).click();
@@ -77,7 +92,7 @@ try {
       await page.getByRole('link', { name: '서재로 돌아가기' }).click();
     }
   }
-  console.log(seed ? 'Saved portable book hashes, positions, note and reading history.' : 'Installed app preserved portable books, positions, note and reading history.');
+  console.log(edition, seed ? 'saved original library' : 'matched original library', 'including file hashes, shelf, positions, note and reading history.');
 } finally {
   await app.close();
 }

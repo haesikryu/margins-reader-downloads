@@ -1,0 +1,116 @@
+name: Windows MSI
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/windows-msi.yml'
+      - '.github/windows-smoke/**'
+      - 'windows/msi/**'
+      - 'windows/reader.ico'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the tested MSI and checksum to the existing release
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  READER_VERSION: '0.16.4'
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Fetch the released reader and EXE installer
+        shell: pwsh
+        run: |
+          $dir = New-Item -Type Directory "$env:RUNNER_TEMP/installer"
+          $name = "MarginsReader-$env:READER_VERSION-windows-x64"
+          $files = @{
+            "$name.zip" = 'f6a0dad0296eff8b21f0936340285e3eacdd222559ab7ad6318910190e258d98'
+            "$name-setup.exe" = '0d86eba2d5b9f1e569978dcd207c9470b941dbd8756b1758da540f58a7804ff8'
+          }
+          foreach ($file in $files.Keys) {
+            $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/v$env:READER_VERSION/$file"
+            Invoke-WebRequest $url -OutFile "$dir/$file"
+            if ((Get-FileHash "$dir/$file").Hash -ne $files[$file]) { throw "Unexpected checksum for $file" }
+          }
+          Expand-Archive "$dir/$name.zip" "$env:RUNNER_TEMP/reader"
+      - name: Build the native Windows Installer package
+        shell: pwsh
+        run: ./windows/msi/build.ps1 -Payload "$env:RUNNER_TEMP/reader/MarginsReader" -ReaderVersion $env:READER_VERSION -OutputDirectory "$env:RUNNER_TEMP/installer"
+      - name: Create a library in the released EXE
+        shell: pwsh
+        working-directory: .github/windows-smoke
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.62.1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./install.ps1 install
+          node smoke.mjs seed exe
+      - name: Install MSI beside EXE and remove MSI
+        shell: pwsh
+        working-directory: .github/windows-smoke
+        run: |
+          ./msi.ps1 install
+          node smoke.mjs check msi
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./msi.ps1 uninstall
+          node smoke.mjs check exe
+      - name: Reinstall the MSI
+        shell: pwsh
+        timeout-minutes: 3
+        run: ./.github/windows-smoke/msi.ps1 install
+      - name: Remove the per-user EXE
+        shell: pwsh
+        timeout-minutes: 3
+        run: ./.github/windows-smoke/install.ps1 uninstall
+      - name: Compare the library and read both books in the MSI
+        working-directory: .github/windows-smoke
+        timeout-minutes: 2
+        env:
+          DEBUG: pw:api
+        run: node smoke.mjs check-read msi
+      - name: Remove the reinstalled MSI
+        shell: pwsh
+        timeout-minutes: 3
+        run: ./.github/windows-smoke/msi.ps1 uninstall
+      - name: Show installer diagnostics on failure
+        if: failure()
+        shell: pwsh
+        run: |
+          Get-ChildItem -File -Include 'msi-*.log','margins-*.log' -Path "$env:RUNNER_TEMP/*" | ForEach-Object {
+            Write-Host $_.Name
+            Get-Content -LiteralPath $_.FullName -Tail 12
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-msi
+          path: ${{ runner.temp }}/installer/*.msi*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+  publish:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-msi
+          path: installer
+      - name: Publish the verified files
+        working-directory: installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          asset="MarginsReader-${READER_VERSION}-windows-x64.msi"
+          sha256sum -c "$asset.sha256"
+          gh release upload "v$READER_VERSION" "$asset" "$asset.sha256" --repo "$GITHUB_REPOSITORY"
