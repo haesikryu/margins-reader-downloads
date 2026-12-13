@@ -50,7 +50,7 @@
 | --- | --- |
 | 웹 브라우저 | 웹 서재를 엽니다. 지원 브라우저에서는 앱 설치 메뉴를 사용할 수 있습니다. |
 | 아이패드·아이폰 | Safari에서 홈 화면에 추가합니다. [아이패드·아이폰 사용 방법](https://haesikryu.github.io/margins-reader-downloads/#iphone-ipad) |
-| Android | Chrome으로 웹 서재를 연 뒤 브라우저 메뉴의 **앱 설치 / 홈 화면에 추가**를 사용합니다. |
+| 갤럭시폰·안드로이드 태블릿 | Chrome에서 홈 화면에 추가합니다. [안드로이드 사용 방법](https://haesikryu.github.io/margins-reader-downloads/#android) |
 | Windows 10·11 x64 | EXE는 현재 계정에, MSI는 모든 사용자에게 설치합니다. |
 | Apple Silicon Mac | 아래 독립 앱을 설치할 수 있습니다. |
 
@@ -61,6 +61,12 @@ v0.16.4는 **Apple Silicon Mac용 DMG**와 **Windows x64 설치 파일(EXE·MSI)
 1. 아이패드나 아이폰의 Safari에서 [여백 웹 서재](https://margins-drive-sync.haesikryu.workers.dev/)를 엽니다.
 2. 서재가 열리면 **공유**(위쪽 화살표가 있는 네모)를 눌러 **홈 화면에 추가**를 선택합니다.
 3. **웹 앱으로 열기** 옵션이 보이면 켠 뒤 **추가**를 누릅니다. 이제 홈 화면의 **여백** 아이콘을 눌러 읽을 수 있습니다.
+
+### 갤럭시폰·안드로이드 태블릿 홈 화면에 추가
+
+1. 기기의 **Chrome(크롬)**에서 [여백 웹 서재](https://margins-drive-sync.haesikryu.workers.dev/)를 엽니다.
+2. 서재에서 주소창 옆 **더보기(⋮) → 설치 및 바로가기 만들기 → 설치**를 누릅니다. **홈 화면에 추가**나 **앱 설치**가 바로 보이면 그 항목을 선택합니다.
+3. 화면에 따라 설치나 추가를 완료한 뒤 홈 화면의 **여백** 아이콘을 누릅니다. **바로가기 만들기**를 선택한 경우 이름을 ‘여백’으로 정하고 **추가**를 누르면 Chrome에서 서재가 열립니다.
 
 ### Windows 독립 앱 설치
 
