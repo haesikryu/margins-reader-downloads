@@ -51,18 +51,21 @@
 | 웹 브라우저 | 웹 서재를 엽니다. 지원 브라우저에서는 앱 설치 메뉴를 사용할 수 있습니다. |
 | iPad·iPhone | Safari로 웹 서재를 연 뒤 **공유 → 홈 화면에 추가**를 선택합니다. 이후 홈 화면의 여백을 엽니다. |
 | Android | Chrome으로 웹 서재를 연 뒤 브라우저 메뉴의 **앱 설치 / 홈 화면에 추가**를 사용합니다. |
-| Windows 10·11 x64 | 설치 파일을 실행한 뒤 시작 메뉴의 **여백**을 엽니다. |
+| Windows 10·11 x64 | EXE는 현재 계정에, MSI는 모든 사용자에게 설치합니다. |
 | Apple Silicon Mac | 아래 독립 앱을 설치할 수 있습니다. |
 
-v0.16.4는 **Apple Silicon Mac용 DMG**와 **Windows x64 설치 파일(.exe)과 무설치 ZIP**으로 받을 수 있습니다. [Mac·Windows 다운로드](https://margins-lounge.haesikryu.workers.dev/download/) iPhone·Android 실기기의 모든 흐름을 검증한 것은 아닙니다.
+v0.16.4는 **Apple Silicon Mac용 DMG**와 **Windows x64 설치 파일(EXE·MSI)과 무설치 ZIP**으로 받을 수 있습니다. [Mac·Windows 다운로드](https://margins-lounge.haesikryu.workers.dev/download/) iPhone·Android 실기기의 모든 흐름을 검증한 것은 아닙니다.
 
 ### Windows 독립 앱 설치
 
-1. 같은 계정에서 ZIP판을 실행 중이면 여백을 종료합니다.
-2. [Windows 설치 파일 (.exe)](https://github.com/haesikryu/margins-reader-downloads/releases/download/v0.16.4/MarginsReader-0.16.4-windows-x64-setup.exe)을 열고 설치 마법사를 따릅니다. 바탕 화면 바로가기는 선택할 수 있습니다.
-3. **시작 → 여백**에서 실행합니다. 같은 Windows 계정의 ZIP판에서 사용한 서재와 기록을 이어서 읽을 수 있습니다.
+실행 중인 여백을 닫고, Windows 10·11 Intel/AMD 64비트(x64)에 맞는 설치 파일을 하나 선택하세요.
 
-Windows 10·11 Intel/AMD 64비트(x64)용이며 현재 사용자 계정에 설치합니다. 코드 서명이 없어 Windows에서 게시자 확인 메시지가 나타날 수 있습니다. **설정 → 앱**에서 여백을 제거할 수 있으며 서재는 사용자 프로필에 보관됩니다. [무설치 ZIP](https://github.com/haesikryu/margins-reader-downloads/releases/download/v0.16.4/MarginsReader-0.16.4-windows-x64.zip)도 제공합니다.
+| 파일 | 설치 범위 | 시작 메뉴 |
+| --- | --- | --- |
+| [EXE 설치 파일](https://github.com/haesikryu/margins-reader-downloads/releases/download/v0.16.4/MarginsReader-0.16.4-windows-x64-setup.exe) | 내 Windows 계정 | 여백 |
+| [MSI 설치 파일](https://github.com/haesikryu/margins-reader-downloads/releases/download/v0.16.4/MarginsReader-0.16.4-windows-x64.msi) | 이 PC의 모든 사용자. 설치·제거 시 관리자 권한 필요 | 여백 (MSI) |
+
+같은 Windows 계정으로 열면 ZIP판과 두 설치판 모두 기존 책·책장·메모·읽던 위치·독서 기록을 이어서 사용합니다. 다른 계정은 각자의 서재를 사용합니다. **설정 → 앱**에서 해당 설치판을 제거해도 개인 서재는 보관됩니다. 코드 서명이 없어 게시자 확인 메시지가 표시될 수 있습니다. [무설치 ZIP](https://github.com/haesikryu/margins-reader-downloads/releases/download/v0.16.4/MarginsReader-0.16.4-windows-x64.zip)도 받을 수 있습니다.
 
 ### Mac 독립 앱 설치
 
