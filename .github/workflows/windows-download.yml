@@ -39,7 +39,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Installer compilation failed' }
           $file = Get-Item "$out/MarginsReader-$env:READER_VERSION-windows-x64-setup.exe"
           $sha = (Get-FileHash $file).Hash.ToLowerInvariant()
-          "$sha  $($file.Name)" | Set-Content -Encoding ascii "$($file.FullName).sha256"
+          [IO.File]::WriteAllText("$($file.FullName).sha256", "$sha  $($file.Name)`n", [Text.Encoding]::ASCII)
       - name: Read PDF and EPUB in the portable app
         working-directory: .github/windows-smoke
         run: |
