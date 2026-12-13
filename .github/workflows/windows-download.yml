@@ -5,12 +5,16 @@ on:
     paths:
       - '.github/workflows/windows-download.yml'
       - '.github/windows-smoke/**'
+      - 'windows/**'
 permissions:
   contents: read
+env:
+  READER_VERSION: '0.16.4'
+  ZIP_SHA256: f6a0dad0296eff8b21f0936340285e3eacdd222559ab7ad6318910190e258d98
 jobs:
   read-books:
     runs-on: windows-2025
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,17 +22,49 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Fetch and verify the public Windows archive
+      - name: Verify and unpack the released Windows app
         shell: pwsh
         run: |
-          $base = 'https://github.com/haesikryu/margins-reader-downloads/releases/download/v0.16.4'
-          $file = 'MarginsReader-0.16.4-windows-x64.zip'
+          $file = "MarginsReader-$env:READER_VERSION-windows-x64.zip"
+          $base = "https://github.com/haesikryu/margins-reader-downloads/releases/download/v$env:READER_VERSION"
           Invoke-WebRequest "$base/$file" -OutFile "$env:RUNNER_TEMP/$file"
-          $hash = (Get-FileHash "$env:RUNNER_TEMP/$file" -Algorithm SHA256).Hash
-          if ($hash -ne 'f6a0dad0296eff8b21f0936340285e3eacdd222559ab7ad6318910190e258d98') { throw 'Unexpected download checksum' }
+          if ((Get-FileHash "$env:RUNNER_TEMP/$file").Hash -ne $env:ZIP_SHA256) { throw 'Unexpected ZIP checksum' }
           Expand-Archive "$env:RUNNER_TEMP/$file" "$env:RUNNER_TEMP/reader"
-      - name: Open PDF and EPUB and reopen library
+      - name: Build per-user installer and checksum
+        shell: pwsh
+        run: |
+          $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          $out = New-Item -Type Directory "$env:RUNNER_TEMP/installer"
+          & $compiler "/DReaderVersion=$env:READER_VERSION" "/DPayload=$env:RUNNER_TEMP\reader\MarginsReader" "/O$out" windows/reader.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Installer compilation failed' }
+          $file = Get-Item "$out/MarginsReader-$env:READER_VERSION-windows-x64-setup.exe"
+          $sha = (Get-FileHash $file).Hash.ToLowerInvariant()
+          [IO.File]::WriteAllText("$($file.FullName).sha256", "$sha  $($file.Name)`n", [Text.Encoding]::ASCII)
+      - name: Read PDF and EPUB in the portable app
         working-directory: .github/windows-smoke
         run: |
           npm install --no-save --ignore-scripts playwright@1.62.1
-          node smoke.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node smoke.mjs seed
+      - name: Install and verify portable library
+        shell: pwsh
+        working-directory: .github/windows-smoke
+        run: |
+          ./install.ps1 install
+          node smoke.mjs check
+      - name: Verify uninstall, reinstall and existing records
+        shell: pwsh
+        working-directory: .github/windows-smoke
+        run: |
+          ./install.ps1 uninstall
+          ./install.ps1 install
+          node smoke.mjs check-read
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./install.ps1 uninstall
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64-installer
+          path: ${{ runner.temp }}/installer/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3

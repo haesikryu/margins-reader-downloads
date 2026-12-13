@@ -2,7 +2,7 @@
 
 **내 책을 담고, 읽던 자리에서 이어가는 PDF·EPUB 전자책 리더.**
 
-[소개·사용법 페이지](https://haesikryu.github.io/margins-reader-downloads/) · [웹에서 바로 시작](https://margins-drive-sync.haesikryu.workers.dev/) · [Mac 앱 다운로드](https://github.com/haesikryu/margins-reader-downloads/releases/tag/v0.16.4)
+[소개·사용법 페이지](https://haesikryu.github.io/margins-reader-downloads/) · [웹에서 바로 시작](https://margins-drive-sync.haesikryu.workers.dev/) · [Mac·Windows 앱 다운로드](https://margins-lounge.haesikryu.workers.dev/download/)
 
 이 저장소는 친구들과 공유하기 위한 **앱 다운로드·사용 안내** 공간입니다. 책 파일은 제공하지 않으며, 직접 보유한 PDF·EPUB을 가져와 읽습니다. GitHub 계정 없이 소개 페이지와 설치 파일을 이용할 수 있습니다.
 
@@ -51,10 +51,18 @@
 | 웹 브라우저 | 웹 서재를 엽니다. 지원 브라우저에서는 앱 설치 메뉴를 사용할 수 있습니다. |
 | iPad·iPhone | Safari로 웹 서재를 연 뒤 **공유 → 홈 화면에 추가**를 선택합니다. 이후 홈 화면의 여백을 엽니다. |
 | Android | Chrome으로 웹 서재를 연 뒤 브라우저 메뉴의 **앱 설치 / 홈 화면에 추가**를 사용합니다. |
-| Windows 10·11 x64 | Windows용 ZIP 전체를 풀고 MarginsReader.exe를 실행합니다. |
+| Windows 10·11 x64 | 설치 파일을 실행한 뒤 시작 메뉴의 **여백**을 엽니다. |
 | Apple Silicon Mac | 아래 독립 앱을 설치할 수 있습니다. |
 
-v0.16.4는 **Apple Silicon Mac용 DMG**와 **Windows x64용 ZIP**으로 받을 수 있습니다. [Mac·Windows 다운로드](https://margins-lounge.haesikryu.workers.dev/download/) iPhone·Android 실기기의 모든 흐름을 검증한 것은 아닙니다.
+v0.16.4는 **Apple Silicon Mac용 DMG**와 **Windows x64 설치 파일(.exe)과 무설치 ZIP**으로 받을 수 있습니다. [Mac·Windows 다운로드](https://margins-lounge.haesikryu.workers.dev/download/) iPhone·Android 실기기의 모든 흐름을 검증한 것은 아닙니다.
+
+### Windows 독립 앱 설치
+
+1. 같은 계정에서 ZIP판을 실행 중이면 여백을 종료합니다.
+2. [Windows 설치 파일 (.exe)](https://github.com/haesikryu/margins-reader-downloads/releases/download/v0.16.4/MarginsReader-0.16.4-windows-x64-setup.exe)을 열고 설치 마법사를 따릅니다. 바탕 화면 바로가기는 선택할 수 있습니다.
+3. **시작 → 여백**에서 실행합니다. 같은 Windows 계정의 ZIP판에서 사용한 서재와 기록을 이어서 읽을 수 있습니다.
+
+Windows 10·11 Intel/AMD 64비트(x64)용이며 현재 사용자 계정에 설치합니다. 코드 서명이 없어 Windows에서 게시자 확인 메시지가 나타날 수 있습니다. **설정 → 앱**에서 여백을 제거할 수 있으며 서재는 사용자 프로필에 보관됩니다. [무설치 ZIP](https://github.com/haesikryu/margins-reader-downloads/releases/download/v0.16.4/MarginsReader-0.16.4-windows-x64.zip)도 제공합니다.
 
 ### Mac 독립 앱 설치
 
